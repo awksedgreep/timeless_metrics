@@ -577,37 +577,81 @@ defmodule TimelessMetrics do
   end
 
   # --- Text series API ---
-  # Text series use the same write/query path — the sharded engine stores
-  # values as-is in ETS and the SegmentBuilder handles codec selection.
+  # Text series are a legacy-engine-only feature: the Rust/libSQL raw batch
+  # encoding is numeric-only. On those engines the helpers return a clear
+  # unsupported error instead of handing a string to the numeric encoder.
 
-  @doc "Write a single text metric point."
+  @text_series_unsupported {:error, {:unsupported_engine, :text_series}}
+
+  @doc """
+  Write a single text metric point.
+
+  Available only on the legacy block engine; returns
+  `{:error, {:unsupported_engine, :text_series}}` on the default libSQL engine.
+  """
   @spec write_text(store(), metric_name(), labels(), String.t(), keyword()) :: command_result()
   def write_text(store, metric_name, labels, value, opts \\ []) do
-    write(store, metric_name, labels, value, opts)
+    if rust_engine?(store) do
+      @text_series_unsupported
+    else
+      write(store, metric_name, labels, value, opts)
+    end
   end
 
-  @doc "Write a batch of text metric points."
+  @doc """
+  Write a batch of text metric points.
+
+  Available only on the legacy block engine; see `write_text/5`.
+  """
   @spec write_text_batch(store(), [write_entry()]) :: command_result()
   def write_text_batch(store, entries) do
-    write_batch(store, entries)
+    if rust_engine?(store) do
+      @text_series_unsupported
+    else
+      write_batch(store, entries)
+    end
   end
 
-  @doc "Query text time series points for a single series."
+  @doc """
+  Query text time series points for a single series.
+
+  Available only on the legacy block engine; see `write_text/5`.
+  """
   @spec query_text(store(), metric_name(), labels(), keyword()) :: api_result([point()])
   def query_text(store, metric_name, labels, opts \\ []) do
-    query(store, metric_name, labels, opts)
+    if rust_engine?(store) do
+      @text_series_unsupported
+    else
+      query(store, metric_name, labels, opts)
+    end
   end
 
-  @doc "Query text points across multiple series matching a label filter."
+  @doc """
+  Query text points across multiple series matching a label filter.
+
+  Available only on the legacy block engine; see `write_text/5`.
+  """
   @spec query_text_multi(store(), metric_name(), labels(), keyword()) :: api_result([map()])
   def query_text_multi(store, metric_name, label_filter \\ %{}, opts \\ []) do
-    query_multi(store, metric_name, label_filter, opts)
+    if rust_engine?(store) do
+      @text_series_unsupported
+    else
+      query_multi(store, metric_name, label_filter, opts)
+    end
   end
 
-  @doc "Get the latest text value for a series."
+  @doc """
+  Get the latest text value for a series.
+
+  Available only on the legacy block engine; see `write_text/5`.
+  """
   @spec latest_text(store(), metric_name(), labels()) :: api_result(point() | nil)
   def latest_text(store, metric_name, labels) do
-    latest(store, metric_name, labels)
+    if rust_engine?(store) do
+      @text_series_unsupported
+    else
+      latest(store, metric_name, labels)
+    end
   end
 
   @doc "No-op for sharded engine (no per-series blocks to merge)."

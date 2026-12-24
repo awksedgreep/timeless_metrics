@@ -14,6 +14,35 @@ defmodule TimelessMetrics.TextSeriesTest do
     :ok
   end
 
+  test "text series APIs return a clear error on the libSQL engine" do
+    dir = "/tmp/text_series_libsql_test_#{System.unique_integer([:positive])}"
+
+    start_supervised!({TimelessMetrics, name: :text_libsql_store, data_dir: dir, engine: :libsql})
+
+    on_exit(fn -> File.rm_rf!(dir) end)
+
+    expected = {:error, {:unsupported_engine, :text_series}}
+
+    assert expected ==
+             TimelessMetrics.write_text(:text_libsql_store, "firmware", %{}, "v1", timestamp: 1)
+
+    assert expected ==
+             TimelessMetrics.write_text_batch(:text_libsql_store, [
+               {"firmware", %{}, "v1", 1}
+             ])
+
+    assert expected ==
+             TimelessMetrics.query_text(:text_libsql_store, "firmware", %{}, from: 0, to: 10)
+
+    assert expected ==
+             TimelessMetrics.query_text_multi(:text_libsql_store, "firmware", %{},
+               from: 0,
+               to: 10
+             )
+
+    assert expected == TimelessMetrics.latest_text(:text_libsql_store, "firmware", %{})
+  end
+
   test "write text and query text round-trip" do
     now = System.os_time(:second)
 
