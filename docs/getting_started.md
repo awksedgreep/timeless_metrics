@@ -87,9 +87,9 @@ TimelessMetrics.write_batch(:metrics, [
 Or via HTTP:
 
 ```bash
-# VictoriaMetrics JSON line format
+# VictoriaMetrics JSON line format (timestamps in milliseconds)
 curl -X POST http://localhost:8428/api/v1/import -d \
-  '{"metric":{"__name__":"cpu_usage","host":"web-1"},"values":[73.2],"timestamps":[1700000000]}'
+  '{"metric":{"__name__":"cpu_usage","host":"web-1"},"values":[73.2],"timestamps":[1700000000000]}'
 
 # Prometheus text format
 curl -X POST http://localhost:8428/api/v1/import/prometheus -d \

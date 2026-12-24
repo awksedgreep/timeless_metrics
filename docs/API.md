@@ -472,12 +472,13 @@ the reverse proxy.
 VictoriaMetrics JSON line format. Each line is a JSON object:
 
 ```
-{"metric":{"__name__":"cpu_usage","host":"web-1"},"values":[73.2,74.1],"timestamps":[1700000000,1700000060]}
-{"metric":{"__name__":"mem_usage","host":"web-1"},"values":[4200000],"timestamps":[1700000000]}
+{"metric":{"__name__":"cpu_usage","host":"web-1"},"values":[73.2,74.1],"timestamps":[1700000000000,1700000060000]}
+{"metric":{"__name__":"mem_usage","host":"web-1"},"values":[4200000],"timestamps":[1700000000000]}
 ```
 
 - `metric.__name__` is the metric name; all other keys become labels
 - `values` and `timestamps` are parallel arrays
+- `timestamps` are unix timestamps in **milliseconds**
 - Max body size: 10 MB
 
 **Response:**
@@ -489,8 +490,8 @@ VictoriaMetrics JSON line format. Each line is a JSON object:
 
 ```bash
 curl -X POST http://localhost:8428/api/v1/import -d '
-{"metric":{"__name__":"cpu_usage","host":"web-1"},"values":[73.2],"timestamps":[1700000000]}
-{"metric":{"__name__":"cpu_usage","host":"web-2"},"values":[81.0],"timestamps":[1700000000]}
+{"metric":{"__name__":"cpu_usage","host":"web-1"},"values":[73.2],"timestamps":[1700000000000]}
+{"metric":{"__name__":"cpu_usage","host":"web-2"},"values":[81.0],"timestamps":[1700000000000]}
 '
 ```
 
@@ -551,10 +552,10 @@ Export raw points in VictoriaMetrics JSON line format (one line per series).
 curl 'http://localhost:8428/api/v1/export?metric=cpu_usage&host=web-1&from=-1h'
 ```
 
-**Response** (newline-delimited JSON):
+**Response** (newline-delimited JSON; `timestamps` are unix milliseconds):
 
 ```json
-{"metric":{"__name__":"cpu_usage","host":"web-1"},"values":[73.2,74.1],"timestamps":[1700000000,1700000060]}
+{"metric":{"__name__":"cpu_usage","host":"web-1"},"values":[73.2,74.1],"timestamps":[1700000000000,1700000060000]}
 ```
 
 #### `GET /api/v1/query`
