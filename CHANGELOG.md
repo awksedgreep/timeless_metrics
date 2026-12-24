@@ -1,12 +1,14 @@
 # Changelog
 
-## Unreleased
+## 6.6.10 (2026-12-24)
 
 - Make the text-series API (`write_text/5`, `write_text_batch/2`,
   `query_text/4`, `query_text_multi/4`, `latest_text/3`) return
   `{:error, {:unsupported_engine, :text_series}}` on the libSQL/Rust engines.
   Those engines encode numeric samples only, so the helpers previously crashed
   in the batch encoder when given a string.
+- Document JSON-line import/export timestamps as milliseconds in `docs/API.md`
+  and `docs/getting_started.md` (the implementation always used milliseconds).
 
 ## 6.6.9 (2026-10-11)
 
