@@ -13,7 +13,7 @@
 # Usage:
 #   bench/cardinality_bank.sh [outdir]
 # Env overrides:
-#   IMAGE   (default ghcr.io/awksedgreep/timeless-stack:latest)
+#   IMAGE   (default ghcr.io/timelessmetrics/timeless-stack:latest)
 #   NETWORK "published" (default, -p 8428:8428) or "host" — pasta port
 #           forwarding costs ~13-18% at saturation; use "host" for engine
 #           ceilings, "published" to match the i185 bank config
@@ -23,7 +23,7 @@
 #           macOS podman machine, where a host bind mount goes through
 #           virtiofs and bottlenecks flush I/O)
 set -u
-IMAGE=${IMAGE:-ghcr.io/awksedgreep/timeless-stack:latest}
+IMAGE=${IMAGE:-ghcr.io/timelessmetrics/timeless-stack:latest}
 NETWORK=${NETWORK:-published}
 DATA_MODE=${DATA_MODE:-hostdir}
 SCALES=${SCALES:-"5000 12500 25000 50000"}

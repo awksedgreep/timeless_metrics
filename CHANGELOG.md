@@ -23,7 +23,7 @@ checked), and `stats/2` skips it. On a 3.1 GB store of 702,000 series,
 
 ## 6.6.8 (2026-10-04)
 
-**The bundled timeless-libsql extension moves from v0.8.3 to v0.8.9.** No
+**The bundled timeless-sqlite extension moves from v0.8.3 to v0.8.9.** No
 API change here; the SQL surface this package uses is the same. What the
 extension brings:
 
@@ -58,7 +58,7 @@ blocking private-network destinations unless explicitly enabled. Runtime
 integer and boolean settings are parsed defensively, and a second global HTTP
 listener is rejected instead of silently stealing the first listener's config.
 
-The bundled timeless-libsql extension moves from v0.7.7 to v0.8.3 and Mix/Rust
+The bundled timeless-sqlite extension moves from v0.7.7 to v0.8.3 and Mix/Rust
 dependencies are refreshed, including ex_openzl 0.4.18.
 
 ## 6.6.6 (2026-08-24)
@@ -163,7 +163,7 @@ now reads `TimelessMetrics.DB.Migrations.current_version/0`, so a future migrati
 cannot outgrow it silently.
 
 **Test harness no longer depends on an unbuilt sibling checkout.** `release_startup_test`
-resolved the SQLite extension from `../../timeless-libsql/target/release`, so it only
+resolved the SQLite extension from `../../timeless-sqlite/target/release`, so it only
 ran where that repo was cloned and built; everywhere else five tests failed on a missing
 `dlopen` target. It now mirrors `LibsqlEngine.extension_path/0` and uses the vendored
 extension the Makefile builds during compile. Those failures had been masking the schema
@@ -171,7 +171,7 @@ gate bug above.
 
 ## 6.6.2 (2026-08-11)
 
-**Vendored SQLite extension moves to timeless-libsql v0.6.3.** Compression
+**Vendored SQLite extension moves to timeless-sqlite v0.6.3.** Compression
 totals now credit merge passes on the output side, so the dashboards' ratio
 converges to the store's true figure instead of freezing at first-pass
 compression of trickle-sized blocks (~1.3x displayed over data whose real
@@ -179,7 +179,7 @@ density is an order of magnitude better).
 
 ## 6.6.1 (2026-08-11)
 
-**Vendored SQLite extension moves to timeless-libsql v0.6.2.** Each optimize
+**Vendored SQLite extension moves to timeless-sqlite v0.6.2.** Each optimize
 pass now persists cumulative raw-in/compressed-out byte totals in the store's
 `_meta`, exported via `timeless_stats` as `compression_input_bytes_total` /
 `compression_output_bytes_total` — durable across restarts, unlike the
@@ -189,7 +189,7 @@ these totals.
 
 ## 6.6.0 (2026-08-11)
 
-**Vendored SQLite extension moves to timeless-libsql v0.6.1.** Two behavior
+**Vendored SQLite extension moves to timeless-sqlite v0.6.1.** Two behavior
 changes ride the bundle:
 
 - *Auto-optimize:* the logs and spans engines run a budgeted optimize from
@@ -207,7 +207,7 @@ and the 0.7.18/0.3.16 dashboards (tiles read them).
 
 ## 6.4.2 (2026-08-10)
 
-**Vendored SQLite extension moves to timeless-libsql v0.6.0.** That release adds
+**Vendored SQLite extension moves to timeless-sqlite v0.6.0.** That release adds
 `reindex:<keys>`, which rewrites a store's posting lists so a widened
 `index_keys` allowlist applies to blocks written before the change. `index_keys`
 is fixed at virtual-table creation and postings are written at insert time, so
@@ -277,7 +277,7 @@ remains available as the explicit rollback configuration; startup still
 refuses loudly on an unmigrated non-empty `rust_engine/` directory (run
 `mix timeless_metrics.migrate_libsql` first).
 
-- Re-pinned the embedded `timeless-libsql` extension from a pre-handshake
+- Re-pinned the embedded `timeless-sqlite` extension from a pre-handshake
   Aug 1 development rev to the released **v0.5.0** tag (CI now checks out
   the same tag). Stored data needs no migration: data ABI stays 1 and the
   packed frame formats are unchanged.
@@ -297,7 +297,7 @@ Merged the Rust telemetry data-plane release: the external
 `timeless-metrics-api` owner becomes the production Stack default, with
 this OTP application loaded for compatibility and migration
 (`owner: :external` starts no second storage owner). CI builds
-`timeless-libsql` from source and runs the suite against it.
+`timeless-sqlite` from source and runs the suite against it.
 
 ## 6.2.5 (2026-08-03)
 
@@ -312,7 +312,7 @@ artifacts.
 ## 6.2.3 (2026-08-03)
 
 The libSQL storage engine lands as an **opt-in** (`engine: :libsql`):
-the `timeless-libsql` SQLite extension stores blocks, rollups, the
+the `timeless-sqlite` SQLite extension stores blocks, rollups, the
 series registry, and admin data in one `metrics.db`, consuming the
 packed query-frame surfaces (TRF1/TAF1/TLF1/TRB1). Recorded validation:
 1.41M pts/s ingest, 1.586 bytes/point, VM differential 182/182, and

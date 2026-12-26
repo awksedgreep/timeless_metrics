@@ -1,7 +1,7 @@
 # libSQL storage engine migration
 
 This branch replaces the filesystem-backed Rust metrics store with the
-`timeless-libsql` SQLite virtual table and shadow-block store in stages.
+`timeless-sqlite` SQLite virtual table and shadow-block store in stages.
 
 ## Decisions
 
@@ -19,7 +19,7 @@ This branch replaces the filesystem-backed Rust metrics store with the
 
 ## Sessions
 
-1. [x] Expose the embedding and query-waist APIs from `timeless-libsql`.
+1. [x] Expose the embedding and query-waist APIs from `timeless-sqlite`.
 2. [x] Package and load the extension from `timeless_metrics`; add a writer and
    reader connection pool over the existing `metrics.db`.
 3. [x] Bind writes, resolved-series handles, flush, compaction, retention, and
@@ -105,7 +105,7 @@ Completed validation:
   restart, reopen, and backup verification with zero escaped read transients.
   Extension read permits plus adapter retries close the transaction-private
   chunk visibility failure found by the earlier soak.
-- The packaged native wrapper is pinned to `timeless-libsql` revision
+- The packaged native wrapper is pinned to `timeless-sqlite` revision
   `6fc33006c1f3d6605b4feb76018ef6b21d17383b`. `cargo check --locked` resolves
   and compiles that immutable Git dependency, and all 479 Elixir tests pass
   against it.

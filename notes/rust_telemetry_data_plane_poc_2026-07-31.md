@@ -3,7 +3,7 @@
 Status: active on `poc/rust-telemetry-data-plane` as of 2026-08-01. The libSQL
 storage migration, standalone query API, and Rust logs API POC are complete and
 merged. The metrics slice is next. Its implementation plan lives in
-`timeless-libsql/METRICS_API_POC_PLAN.md`; this note records the product and
+`timeless-sqlite/METRICS_API_POC_PLAN.md`; this note records the product and
 process boundary.
 
 ## Motivation
@@ -35,7 +35,7 @@ Prometheus / OTel / Grafana / Jaeger / agents
        limits, backpressure, retention, compaction, flush, backup
                          |
                          v
-          timeless-query + timeless-libsql extension
+          timeless-query + timeless-sqlite extension
                          |
                          v
                Rust-owned telemetry database
@@ -119,7 +119,7 @@ these lessons as hard constraints:
 - Request bodies are parsed once into the native columnar batch. There is no
   arbitrary point threshold, per-request compression layer, request-boundary
   flush, or benchmark-only block writer.
-- Useful query and maintenance work belongs in `timeless-libsql` when direct
+- Useful query and maintenance work belongs in `timeless-sqlite` when direct
   SQLite users can consume it. The server composes public surfaces rather than
   hiding API-only storage shortcuts.
 - Peak memory, maintenance amplification, logical compressed bytes, and
@@ -172,7 +172,7 @@ The first vertical slice uses metrics only:
 1. Pin the current Elixir+libSQL HTTP behavior and performance before writing
    server code.
 2. Start `timeless-metrics-api` as a separately supervised OS child.
-3. Load the same `timeless-libsql` extension and own one metrics database.
+3. Load the same `timeless-sqlite` extension and own one metrics database.
 4. Implement health, Prometheus text ingest, exact/raw range query, labels, and
    one aggregate query through the existing public storage interfaces.
 5. Return final wire-format responses from Rust without materializing points in
@@ -205,7 +205,7 @@ If the metrics POC succeeds:
 7. Decide separately whether any remaining product routes belong in Rust.
 
 The detailed work is split into seven independently measurable sessions in
-`timeless-libsql/METRICS_API_POC_PLAN.md`: baseline, server/storage contract,
+`timeless-sqlite/METRICS_API_POC_PLAN.md`: baseline, server/storage contract,
 native ingest, mechanical reads/discovery, one PromQL vertical, Elixir client
 and crash isolation, then scheduling/maintenance/final verdict. Full
 three-signal API, PromQL, packaging, and production hardening remains a

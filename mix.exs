@@ -15,7 +15,7 @@ defmodule TimelessMetrics.MixProject do
       make_clean: ["clean"],
       make_precompiler: {:nif, CCPrecompiler},
       make_precompiler_url:
-        "https://github.com/awksedgreep/timeless_metrics/releases/download/v#{@version}/@{artefact_filename}",
+        "https://github.com/TimelessMetrics/timeless_metrics/releases/download/v#{@version}/@{artefact_filename}",
       make_precompiler_filename: "tms_engine",
       make_precompiler_priv_paths: ["native/tms_engine.*", "native/timeless_sqlite_ext.*"],
       make_precompiler_nif_versions: [versions: ["2.16", "2.17", "2.18"]],
@@ -26,8 +26,8 @@ defmodule TimelessMetrics.MixProject do
         File.exists?(Path.join(__DIR__, ".git")) or
           System.get_env("TIMELESS_BUILD_FROM_SOURCE") in ["1", "true"],
       description: "Embedded time series database for Elixir with a Rust-native hot path.",
-      source_url: "https://github.com/awksedgreep/timeless_metrics",
-      homepage_url: "https://github.com/awksedgreep/timeless_metrics",
+      source_url: "https://github.com/TimelessMetrics/timeless_metrics",
+      homepage_url: "https://github.com/TimelessMetrics/timeless_metrics",
       package: package(),
       docs: docs(),
       deps: deps()
@@ -62,7 +62,7 @@ defmodule TimelessMetrics.MixProject do
         LICENSE
       ),
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/awksedgreep/timeless_metrics"}
+      links: %{"GitHub" => "https://github.com/TimelessMetrics/timeless_metrics"}
     ]
   end
 

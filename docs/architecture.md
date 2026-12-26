@@ -83,7 +83,7 @@ The single-database embedded libSQL engine is also explicit:
 Its supervision tree replaces `TimelessMetrics.RustEngine` with one
 `TimelessMetrics.LibsqlEngine` writer and a pool of reader connections. Every
 connection loads a small native SQLite extension that registers the
-`timeless-libsql` virtual tables and query functions.
+`timeless-sqlite` virtual tables and query functions.
 
 Current docs in this file describe the rust path unless stated otherwise.
 
@@ -175,7 +175,7 @@ Important behavior:
 ### Embedded libSQL storage model
 
 The libSQL engine uses the same `data_dir/metrics.db` that already holds admin
-state. `timeless-libsql` shadow tables in that database hold the series
+state. `timeless-sqlite` shadow tables in that database hold the series
 registry, compressed raw blocks, rollups, retention metadata, and engine
 statistics. Inserts go through the `timeless_metrics` virtual table; wide
 range queries use the one-row, multi-series `timeless_raw_frame` table-valued
@@ -201,7 +201,7 @@ The boundary is intentionally narrow:
 TimelessMetrics public API
   -> Elixir matcher/query semantics
   -> one SQLite writer or pooled SQLite reader
-  -> timeless-libsql virtual table
+  -> timeless-sqlite virtual table
   -> shadow tables and compressed blocks in metrics.db
 ```
 

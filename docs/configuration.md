@@ -38,7 +38,7 @@ All options are passed to the `TimelessMetrics` child spec:
 
 ### Embedded libSQL engine
 
-`engine: :libsql` loads the `timeless-libsql` extension into SQLite and stores
+`engine: :libsql` loads the `timeless-sqlite` extension into SQLite and stores
 raw blocks, rollups, the durable series registry, and application metadata in
 the existing `data_dir/metrics.db`. It uses one serialized writer connection
 and a configurable reader pool. Reader selection is caller-sticky so repeated

@@ -24,7 +24,7 @@ defmodule TimelessMetrics.LibsqlEngineTest do
 
   test "capability preflight raises loudly without the extension surface" do
     # A connection that never loaded the extension stands in for a
-    # pre-handshake (< 0.4.0) timeless-libsql: the writer must refuse it
+    # pre-handshake (< 0.4.0) timeless-sqlite: the writer must refuse it
     # with an error naming the requirement, never drive it silently.
     {:ok, conn} = Exqlite.Sqlite3.open(":memory:")
 

@@ -1103,25 +1103,25 @@ defmodule TimelessMetrics.LibsqlEngine do
            get_in(capabilities, ["signals", "metrics", "batches"]),
          true <- "resolved-v1" in batches do
       Logger.info(
-        "timeless-libsql extension #{capabilities["extension_version"]} " <>
+        "timeless-sqlite extension #{capabilities["extension_version"]} " <>
           "(data ABI #{capabilities["data_abi"]}) capability preflight passed"
       )
 
       :ok
     else
       other ->
-        raise "timeless-libsql capability preflight failed — the loaded extension " <>
+        raise "timeless-sqlite capability preflight failed — the loaded extension " <>
                 "does not advertise data ABI 1 with metrics resolved-v1 batches " <>
-                "(need timeless-libsql >= 0.4.0; got: #{inspect(other)})"
+                "(need timeless-sqlite >= 0.4.0; got: #{inspect(other)})"
     end
   rescue
     error in [RuntimeError] ->
       if error.message =~ "capability preflight failed" do
         reraise error, __STACKTRACE__
       else
-        raise "timeless-libsql capability preflight failed — the loaded extension " <>
+        raise "timeless-sqlite capability preflight failed — the loaded extension " <>
                 "does not advertise data ABI 1 with metrics resolved-v1 batches " <>
-                "(need timeless-libsql >= 0.4.0; got: #{Exception.message(error)})"
+                "(need timeless-sqlite >= 0.4.0; got: #{Exception.message(error)})"
       end
   end
 

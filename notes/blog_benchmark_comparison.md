@@ -1,6 +1,6 @@
 # Benchmarking an Elixir Timeless Database Against VictoriaMetrics
 
-We built [Timeless](https://github.com/awksedgreep/timeless_metrics), an embedded time-series database written entirely in Elixir, running on the BEAM virtual machine. This post covers how we benchmarked it against VictoriaMetrics — a production Go-based TSDB — and what we learned about write throughput, query performance, and storage efficiency on identical hardware.
+We built [Timeless](https://github.com/TimelessMetrics/timeless_metrics), an embedded time-series database written entirely in Elixir, running on the BEAM virtual machine. This post covers how we benchmarked it against VictoriaMetrics — a production Go-based TSDB — and what we learned about write throughput, query performance, and storage efficiency on identical hardware.
 
 We can either embed into your Phoenix app and handle metrics/logs/traces for you with dashboards, or run indenpendently as a container or on a standalone server.  One advantage of the BEAM is supervision trees and the ability to run all three on one server/container safely.  If your app crashes, the other services will continue working just fine.  You can even catch and log criticalerrors within your app to your built in log server.
 

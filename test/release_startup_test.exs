@@ -344,7 +344,7 @@ defmodule TimelessMetrics.ReleaseStartupTest do
   # Mirrors LibsqlEngine.extension_path/0: an explicit override first, then the
   # vendored extension the Makefile builds as part of `mix compile`.
   #
-  # This previously fell back to a sibling timeless-libsql checkout, so the file
+  # This previously fell back to a sibling timeless-sqlite checkout, so the file
   # only ran on a machine that happened to have that repo cloned *and* built.
   # Everywhere else these tests failed on a missing dlopen target, which at a
   # glance is indistinguishable from a real regression.

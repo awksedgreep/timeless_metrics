@@ -535,7 +535,7 @@ dependencies = [
 [[package]]
 name = "timeless-codec"
 version = "0.8.9"
-source = "git+https://github.com/awksedgreep/timeless-libsql.git?tag=v0.8.9#7126f899acdb53e4429c1bf3b7533b9fac9d75f8"
+source = "git+https://github.com/TimelessMetrics/timeless-sqlite.git?tag=v0.8.9#39551b2f856d4dc5943869bf675187c515c5699b"
 dependencies = [
  "pco",
  "zstd",
@@ -544,7 +544,7 @@ dependencies = [
 [[package]]
 name = "timeless-core"
 version = "0.8.9"
-source = "git+https://github.com/awksedgreep/timeless-libsql.git?tag=v0.8.9#7126f899acdb53e4429c1bf3b7533b9fac9d75f8"
+source = "git+https://github.com/TimelessMetrics/timeless-sqlite.git?tag=v0.8.9#39551b2f856d4dc5943869bf675187c515c5699b"
 dependencies = [
  "dashmap",
  "pco",
@@ -557,7 +557,7 @@ dependencies = [
 [[package]]
 name = "timeless-ext"
 version = "0.8.9"
-source = "git+https://github.com/awksedgreep/timeless-libsql.git?tag=v0.8.9#7126f899acdb53e4429c1bf3b7533b9fac9d75f8"
+source = "git+https://github.com/TimelessMetrics/timeless-sqlite.git?tag=v0.8.9#39551b2f856d4dc5943869bf675187c515c5699b"
 dependencies = [
  "regex",
  "rusqlite",

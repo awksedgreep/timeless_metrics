@@ -22,12 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check out timeless-libsql extension
+      - name: Check out timeless-sqlite extension
         uses: actions/checkout@v4
         with:
-          repository: awksedgreep/timeless-libsql
+          repository: TimelessMetrics/timeless-sqlite
           ref: v0.8.3
-          path: timeless-libsql
+          path: timeless-sqlite
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -35,13 +35,13 @@ jobs:
       - name: Install build tools
         run: sudo apt-get update && sudo apt-get install -y cmake
 
-      - name: Build timeless-libsql extension
-        working-directory: timeless-libsql
+      - name: Build timeless-sqlite extension
+        working-directory: timeless-sqlite
         run: |
           cargo build --locked --release -p timeless-ext
-          mkdir -p ../../timeless-libsql/target/release
-          cp target/release/libtimeless_ext.so ../../timeless-libsql/target/release/libtimeless_ext.so
-          echo "TIMELESS_EXT_PATH=$(dirname "$GITHUB_WORKSPACE")/timeless-libsql/target/release/libtimeless_ext.so" >> "$GITHUB_ENV"
+          mkdir -p ../../timeless-sqlite/target/release
+          cp target/release/libtimeless_ext.so ../../timeless-sqlite/target/release/libtimeless_ext.so
+          echo "TIMELESS_EXT_PATH=$(dirname "$GITHUB_WORKSPACE")/timeless-sqlite/target/release/libtimeless_ext.so" >> "$GITHUB_ENV"
 
       - name: Set up Elixir
         uses: erlef/setup-beam@v1
