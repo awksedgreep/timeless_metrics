@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.6.11 (2026-12-26)
+
+- Point package metadata and repository links at the `TimelessMetrics`
+  organization, and resolve the bundled Rust extension from
+  `TimelessMetrics/timeless-sqlite`. No runtime changes.
+
 ## 6.6.10 (2026-12-24)
 
 - Make the text-series API (`write_text/5`, `write_text_batch/2`,
