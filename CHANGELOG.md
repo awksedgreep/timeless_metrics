@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.6.12 (2026-12-26)
+
+- Update locked Hex dependencies to address security advisories:
+  `db_connection` 2.10.3, `ezstd` 1.2.5, `hpax` 1.1.1, and `mint` 1.12.1.
+  No API changes.
+
 ## 6.6.11 (2026-12-26)
 
 - Point package metadata and repository links at the `TimelessMetrics`

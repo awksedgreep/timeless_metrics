@@ -1,7 +1,7 @@
 defmodule TimelessMetrics.MixProject do
   use Mix.Project
 
-  @version "6.6.11"
+  @version "6.6.12"
 
   def project do
     [
